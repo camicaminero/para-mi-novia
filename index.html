@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    text-align:center;
+}
+
+.bear{
+    position:relative;
+    width:180px;
+    height:220px;
+    margin:auto;
+    animation:swing 3s ease-in-out infinite;
+}
+
+.head{
+    width:120px;
+    height:120px;
+    background:#9b6b43;
+    border-radius:50%;
+    margin:auto;
+    position:relative;
+}
+
+.ear{
+    width:40px;
+    height:40px;
+    background:#9b6b43;
+    border-radius:50%;
+    position:absolute;
+    top:-10px;
+}
+
+.ear.left{left:10px;}
+.ear.right{right:10px;}
+
+.eye{
+    width:8px;
+    height:8px;
+    background:#000;
+    border-radius:50%;
+    position:absolute;
+    top:50px;
+}
+
+.eye.left{left:35px;}
+.eye.right{right:35px;}
+
+.snout{
+    width:45px;
+    height:35px;
+    background:#d6b28a;
+    border-radius:50%;
+    position:absolute;
+    left:50%;
+    top:65px;
+    transform:translateX(-50%);
+}
+
+.nose{
+    width:10px;
+    height:8px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    left:50%;
+    top:8px;
+    transform:translateX(-50%);
+}
+
+.body{
+    width:130px;
+    height:110px;
+    background:#9b6b43;
+    border-radius:60% 60% 45% 45%;
+    margin:auto;
+    margin-top:-10px;
+}
+
+.message{
+    margin-top:30px;
+    color:white;
+    font-size:1.6rem;
+    font-weight:bold;
+    opacity:0;
+    animation:showText 2s forwards 2s;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes swing{
+    0%,100%{transform:rotate(-4deg);}
+    50%{transform:rotate(4deg);}
+}
+
+@keyframes showText{
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-150px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="left:15%; animation-delay:0s;">❤️</div>
+<div class="heart" style="left:35%; animation-delay:1s;">❤️</div>
+<div class="heart" style="left:55%; animation-delay:2s;">❤️</div>
+<div class="heart" style="left:75%; animation-delay:3s;">❤️</div>
+
+<div class="container">
+
+    <div class="bear">
+
+        <div class="head">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="snout">
+                <div class="nose"></div>
+            </div>
+        </div>
+
+        <div class="body"></div>
+
+    </div>
+
+    <div class="message">
+        Te amo muchísimo ❤️🧸
+    </div>
+
+</div>
+
+</body>
+</html>
