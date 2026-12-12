@@ -9,31 +9,6 @@
 
 <style>
 body{
-    
-    <div id="countdown">3</div>
-
-<div id="loveLetter" class="hidden">
-  <h1>Para Mi Amor ❤️</h1>
-
-  <p>
-    Desde que llegaste a mi vida todo se volvió más bonito.
-    Gracias por cada sonrisa, cada conversación y cada momento.
-  </p>
-
-  <p>
-    Eres la razón por la que mis días tienen más color.
-  </p>
-
-  <button onclick="showFinal()">
-     Tócame ❤️
-  </button>
-</div>
-
-<div id="finalMessage" class="hidden">
-  <h2>
-    Te amo con todo mi corazón ❤️🧸
-  </h2>
-</div>
     margin:0;
     height:100vh;
     display:flex;
@@ -160,16 +135,130 @@ body{
         opacity:0;
     }
 }
+
+
+
+    .hidden{
+    display:none;
+}
+
+#countdown{
+    position:absolute;
+    font-size:6rem;
+    color:white;
+    font-weight:bold;
+    animation:pulse 1s infinite;
+}
+
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+}
+
+#finalMessage{
+    margin-top:20px;
+    color:white;
+    font-size:2rem;
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
 </style>
 </head>
 
+
+<script>
+
+let n = 3;
+
+const countdown = document.getElementById('countdown');
+
+const interval = setInterval(()=>{
+
+    n--;
+
+    if(n > 0){
+        countdown.innerText = n;
+    }else{
+
+        countdown.innerText = "❤️";
+
+        setTimeout(()=>{
+
+            countdown.style.display='none';
+
+            document
+            .getElementById('loveLetter')
+            .classList.remove('hidden');
+
+        },1000);
+
+        clearInterval(interval);
+    }
+
+},1000);
+
+function showFinal(){
+
+    document
+    .getElementById('finalMessage')
+    .classList.remove('hidden');
+
+}
+
+</script>
+    
 <body>
 
 <div class="heart" style="left:15%; animation-delay:0s;">❤️</div>
 <div class="heart" style="left:35%; animation-delay:1s;">❤️</div>
 <div class="heart" style="left:55%; animation-delay:2s;">❤️</div>
 <div class="heart" style="left:75%; animation-delay:3s;">❤️</div>
+    
+    
+    <div id="countdown">3</div>
 
+<div id="loveLetter" class="hidden">
+  <h1>Para Mi Amor ❤️</h1>
+
+  <p>
+    Desde que llegaste a mi vida todo se volvió más bonito.
+    Gracias por cada sonrisa, cada conversación y cada momento.
+  </p>
+
+  <p>
+    Eres la razón por la que mis días tienen más color.
+  </p>
+
+  <button onclick="showFinal()">
+     Tócame ❤️
+  </button>
+</div>
+
+<div id="finalMessage" class="hidden">
+  <h2>
+    Te amo con todo mi corazón ❤️🧸
+  </h2>
+</div>
+
+    
 <div class="container">
 
     <div class="bear">
@@ -198,3 +287,4 @@ body{
 
 </body>
 </html>
+
